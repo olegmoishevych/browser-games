@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dewdrop · Лесная тропа</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#54bceb;color:#144a54;font:800 clamp(16px,2vw,24px) ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh}
+header,nav,footer{position:fixed;display:flex;align-items:center;gap:clamp(6px,1vw,14px)}
+header{left:4%;right:4%;top:max(4%,env(safe-area-inset-top))}
+button,.stat{border:2px solid #fff9df;background:#fff9e9;color:inherit;border-radius:50px;box-shadow:0 4px 0 #14505c55,0 7px 16px #07557520;display:flex;align-items:center;justify-content:center;font:inherit;height:clamp(40px,5vw,60px)}
+button{cursor:pointer;aspect-ratio:1;position:relative}
+button:hover{background:white}
+button:active,button.down{transform:translateY(3px);box-shadow:0 1px 0 #14505c55}
+.stat{gap:.38em;padding:0 .8em;font-variant-numeric:tabular-nums}
+svg{width:1.22em;height:1.22em;fill:currentColor;flex:none}
+#drop{height:1.65em;width:1.4em;margin-left:-.25em}
+#sound{margin-left:auto}
+#sound.off .wave,#sound:not(.off) .cross{display:none}
+footer{bottom:4%;left:50%;transform:translateX(-50%);font-size:clamp(13px,1.3vw,17px);color:white;background:#073c47b8;border-radius:32px;padding:.55em 1.1em;white-space:nowrap;transition:opacity .5s}
+kbd{font:inherit;background:#ffffff2b;padding:2px 7px;border-radius:6px}
+nav{display:none;inset:auto 4% max(5%,env(safe-area-inset-bottom))}
+nav button{width:clamp(60px,11vmin,85px);height:auto;background:#fff9e9df;font-size:26px}
+nav button:last-child{margin-left:auto;width:clamp(70px,13vmin,95px)}
+@media(any-pointer:coarse){nav{display:flex}footer{display:none}}
+dialog{border:3px solid white;border-radius:30px;color:inherit;background:#fff9e9;text-align:center;box-shadow:0 8px 0 #17555688;padding:1.5em 2em}
+dialog::backdrop{background:#073c4777}
+h1{font-size:1.55em;margin:0}
+p{font-size:.85em}
+dialog button{aspect-ratio:auto;width:100%;margin-top:.8em;font-size:.85em;padding:0 1.5em}
+#resume{background:#bef05e}
+</style>
+<canvas aria-label="Лесная тропа. Собирай золотые капли и доберись до цветочной арки."></canvas>
+<header>
+<div class="stat"><svg id="drop" viewBox="0 0 32 38"><defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffef79"/><stop offset="1" stop-color="#ffa51d"/></linearGradient></defs><path d="M16 2Q29 15 29 23a13 13 0 0 1-26 0Q3 15 16 2" fill="url(#gold)" stroke="#cb6b15" stroke-width="2.6"/><ellipse cx="11" cy="18" rx="3" ry="5" fill="white" transform="rotate(28 11 18)"/></svg><span id="count"></span></div>
+<div class="stat"><svg viewBox="0 0 24 24" fill="none" style="fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="time">0:00</span></div>
+<button id="sound" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><g stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="none"><path class="wave" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="cross" d="M16 9l6 6m0-6-6 6"/></g></svg></button>
+<button id="pause" aria-label="Пауза"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button>
+</header>
+<footer><kbd>←</kbd><kbd>→</kbd> Движение　<kbd>Пробел</kbd> Прыжок</footer>
+<nav><button data-key="ArrowLeft" aria-label="Влево">◀</button><button data-key="ArrowRight" aria-label="Вправо">▶</button><button data-key="Space" aria-label="Прыжок">↑</button></nav>
+<dialog><h1></h1><p></p><button id="resume">Продолжить</button><button id="restart">Начать заново</button></dialog>
+<script src="game.js"></script>
+</html>
